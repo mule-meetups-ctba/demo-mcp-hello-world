@@ -1,0 +1,75 @@
+{
+  "basicConstraints": 18,
+  "criticalExtensionOIDs": [
+    "sit",
+    "ut",
+    "justo"
+  ],
+  "extendedKeyUsage": [
+    "ac",
+    "molestie",
+    "molestie"
+  ],
+  "extensions": [
+    {
+      "criticality": false,
+      "oid": "aliquam"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Clair",
+      "type": 24
+    }
+  ],
+  "issuerDN": {
+    "commonName": "molestie",
+    "name": "Albertha"
+  },
+  "issuerUniqueID": [
+    true,
+    true
+  ],
+  "issuerX500Principal": {
+    "name": "Analisa"
+  },
+  "keyUsage": [
+    true,
+    false
+  ],
+  "name": "Alphonse",
+  "nonCriticalExtensionOIDs": [
+    "consectetur",
+    "adipiscing",
+    "Fusce"
+  ],
+  "notAfter": "2022-06-11",
+  "notBefore": "2023-08-15",
+  "publicKey": {
+    "algorithm": "nisi",
+    "modulus": 64,
+    "params": 29,
+    "publicKey": "justo"
+  },
+  "serialNumber": 54,
+  "serialNumberObject": {
+    "serialNumber": 53
+  },
+  "sigAlgName": "dictum",
+  "sigAlgOID": "ut",
+  "subjectAlternativeNames": [
+    {
+      "name": "Alesia",
+      "type": 40
+    }
+  ],
+  "subjectDN": {
+    "commonName": "dolor",
+    "name": "Chung"
+  },
+  "subjectX500Principal": {
+    "name": "Adolph"
+  },
+  "type": "Fusce",
+  "version": 27
+}

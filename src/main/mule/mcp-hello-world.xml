@@ -1,0 +1,58 @@
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns:mcp="http://www.mulesoft.org/schema/mule/mcp" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="         http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd         http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd         http://www.mulesoft.org/schema/mule/mcp http://www.mulesoft.org/schema/mule/mcp/current/mule-mcp.xsd">
+    <!-- Propriedades externalizadas (porta, endpoint) -->
+    <configuration-properties file="application.properties"></configuration-properties>
+   
+    <!-- 1) Listener HTTP: porta onde o MCP server fica exposto -->
+    <http:listener-config doc:name="HTTP Listener config" name="HTTP_Listener_config">
+        <http:listener-connection host="0.0.0.0" port="${http.port}"></http:listener-connection>
+    </http:listener-config>
+   
+    <!-- 2) Servidor MCP via transporte Streamable HTTP no path /mcp -->
+    <mcp:server-config name="MCP_Server" doc:name="MCP Server"
+                serverName="Mule Hello World MCP Server" serverVersion="1.0.0">
+        <mcp:streamable-http-server-connection
+                listenerConfig="HTTP_Listener_config"
+                mcpEndpointPath="${mcp.endpoint.path}">
+            <mcp:default-response-headers>
+                <mcp:default-response-header key="X-MCP-Server" value="mule-hello-world"/>
+            </mcp:default-response-headers>
+        </mcp:streamable-http-server-connection>
+    </mcp:server-config>
+    
+    <!-- 3) Tool 'say-hello' exposta pelo MCP server -->
+    <flow doc:name="say-hello-flow" name="say-hello-flow">
+        <mcp:tool-listener config-ref="MCP_Server" doc:name="Tool: say-hello" name="say-hello">
+            <mcp:description>Retorna uma saudacao amigavel para o nome informado. Use quando o usuario quiser cumprimentar alguem.</mcp:description>
+            <mcp:parameters-schema>
+                <![CDATA[{
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "description": "Nome da pessoa a ser cumprimentada",
+                        "minLength": 1,
+                        "maxLength": 80
+                    }
+                },
+                "required": ["name"]
+            }]]>
+            </mcp:parameters-schema>
+            <mcp:responses>
+                <mcp:text-tool-response-content text="#[payload.greeting]"></mcp:text-tool-response-content>
+            </mcp:responses>
+            <mcp:on-error-responses>
+                <mcp:text-tool-response-content text="#['Erro ao gerar a saudacao: ' ++ (error.description default 'desconhecido')]"></mcp:text-tool-response-content>
+            </mcp:on-error-responses>
+        </mcp:tool-listener>
+        <logger doc:name="Log entrada" level="INFO" message="#['Tool say-hello chamada para name=' ++ (payload.name default '(vazio)')]"></logger>
+        <set-payload doc:name="Monta saudacao" value="#[output application/json --- { greeting: 'Olá, ' ++ (payload.name default 'pessoa') ++ '! Bem-vindo(a) ao MuleSoft Meetup - Omni Gateway no AKS. 🚀' }]"></set-payload>
+        <logger doc:name="Log saida" level="INFO" message="#['Resposta: ' ++ write(payload, 'application/json')]"></logger>
+    </flow>
+   
+    <!-- 4) Flow de health-check simples (opcional, util para liveness/readiness no K8s) -->
+    <flow doc:name="health-flow" name="health-flow">
+        <http:listener config-ref="HTTP_Listener_config" doc:name="GET /health" path="/health"></http:listener>
+        <set-payload doc:name="status UP" value="#[output application/json --- { status: 'UP' }]"></set-payload>
+    </flow>
+</mule>

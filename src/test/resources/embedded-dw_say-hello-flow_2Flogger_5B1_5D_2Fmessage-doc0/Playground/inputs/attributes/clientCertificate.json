@@ -1,0 +1,76 @@
+{
+  "basicConstraints": 3,
+  "criticalExtensionOIDs": [
+    "lectus",
+    "libero",
+    "sit"
+  ],
+  "extendedKeyUsage": [
+    "nunc",
+    "nunc",
+    "erat"
+  ],
+  "extensions": [
+    {
+      "criticality": true,
+      "oid": "sodales"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Aaron",
+      "type": 91
+    }
+  ],
+  "issuerDN": {
+    "commonName": "tempor",
+    "name": "Cameron"
+  },
+  "issuerUniqueID": [
+    false,
+    true
+  ],
+  "issuerX500Principal": {
+    "name": "Adrian"
+  },
+  "keyUsage": [
+    false,
+    false,
+    false
+  ],
+  "name": "Buster",
+  "nonCriticalExtensionOIDs": [
+    "ipsum",
+    "lorem",
+    "nibh"
+  ],
+  "notAfter": "2022-10-15",
+  "notBefore": "2021-12-20",
+  "publicKey": {
+    "algorithm": "risus",
+    "modulus": 56,
+    "params": 29,
+    "publicKey": "dui"
+  },
+  "serialNumber": 12,
+  "serialNumberObject": {
+    "serialNumber": 11
+  },
+  "sigAlgName": "Fusce",
+  "sigAlgOID": "elit",
+  "subjectAlternativeNames": [
+    {
+      "name": "Aleen",
+      "type": 46
+    }
+  ],
+  "subjectDN": {
+    "commonName": "viverra",
+    "name": "Alicia"
+  },
+  "subjectX500Principal": {
+    "name": "Cedric"
+  },
+  "type": "nibh",
+  "version": 57
+}

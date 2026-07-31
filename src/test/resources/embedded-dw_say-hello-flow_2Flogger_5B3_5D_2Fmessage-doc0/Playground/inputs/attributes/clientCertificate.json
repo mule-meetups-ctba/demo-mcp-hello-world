@@ -1,0 +1,74 @@
+{
+  "basicConstraints": 65,
+  "criticalExtensionOIDs": [
+    "molestie",
+    "pulvinar",
+    "nisi"
+  ],
+  "extendedKeyUsage": [
+    "Nam",
+    "Pellentesque"
+  ],
+  "extensions": [
+    {
+      "criticality": true,
+      "oid": "pulvinar"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Alaine",
+      "type": 29
+    }
+  ],
+  "issuerDN": {
+    "commonName": "consectetur",
+    "name": "Curtis"
+  },
+  "issuerUniqueID": [
+    false,
+    false
+  ],
+  "issuerX500Principal": {
+    "name": "Cordell"
+  },
+  "keyUsage": [
+    false,
+    false,
+    false
+  ],
+  "name": "Addie",
+  "nonCriticalExtensionOIDs": [
+    "justo",
+    "Lorem"
+  ],
+  "notAfter": "2023-04-11",
+  "notBefore": "2025-03-24",
+  "publicKey": {
+    "algorithm": "Fusce",
+    "modulus": 98,
+    "params": 70,
+    "publicKey": "mi"
+  },
+  "serialNumber": 14,
+  "serialNumberObject": {
+    "serialNumber": 98
+  },
+  "sigAlgName": "sodales",
+  "sigAlgOID": "nunc",
+  "subjectAlternativeNames": [
+    {
+      "name": "Alaine",
+      "type": 87
+    }
+  ],
+  "subjectDN": {
+    "commonName": "tempor",
+    "name": "Alex"
+  },
+  "subjectX500Principal": {
+    "name": "Aline"
+  },
+  "type": "aliquam",
+  "version": 86
+}

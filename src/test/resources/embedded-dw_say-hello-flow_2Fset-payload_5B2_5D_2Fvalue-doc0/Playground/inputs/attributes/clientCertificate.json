@@ -1,0 +1,75 @@
+{
+  "basicConstraints": 30,
+  "criticalExtensionOIDs": [
+    "at",
+    "amet",
+    "Aliquam"
+  ],
+  "extendedKeyUsage": [
+    "sed",
+    "arcu"
+  ],
+  "extensions": [
+    {
+      "criticality": false,
+      "oid": "eget"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Alison",
+      "type": 47
+    }
+  ],
+  "issuerDN": {
+    "commonName": "ac",
+    "name": "Amberly"
+  },
+  "issuerUniqueID": [
+    true,
+    true
+  ],
+  "issuerX500Principal": {
+    "name": "Alexandra"
+  },
+  "keyUsage": [
+    true,
+    false,
+    true
+  ],
+  "name": "Alisia",
+  "nonCriticalExtensionOIDs": [
+    "Fusce",
+    "lorem",
+    "convallis"
+  ],
+  "notAfter": "2022-03-20",
+  "notBefore": "2023-06-04",
+  "publicKey": {
+    "algorithm": "sodales",
+    "modulus": 42,
+    "params": 64,
+    "publicKey": "ipsum"
+  },
+  "serialNumber": 2,
+  "serialNumberObject": {
+    "serialNumber": 92
+  },
+  "sigAlgName": "nunc",
+  "sigAlgOID": "justo",
+  "subjectAlternativeNames": [
+    {
+      "name": "Colton",
+      "type": 14
+    }
+  ],
+  "subjectDN": {
+    "commonName": "risus",
+    "name": "Cesar"
+  },
+  "subjectX500Principal": {
+    "name": "Clark"
+  },
+  "type": "Pellentesque",
+  "version": 84
+}
